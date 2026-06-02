@@ -1,0 +1,113 @@
+/* Estilo base futurista */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #00fff7;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+h1, h2 {
+  text-shadow: 0 0 10px #00fff7;
+}
+
+header nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+header nav a {
+  color: #00fff7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  margin: 30px auto;
+  padding: 20px;
+  border: 2px solid #00fff7;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #00fff7;
+  max-width: 900px;
+}
+
+video, audio, img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+button {
+  background: #111;
+  color: #00fff7;
+  border: 1px solid #00fff7;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #00fff7;
+  color: #111;
+  box-shadow: 0 0 10px #00fff7;
+}
+
+/* 📱 Responsividad con media queries */
+
+/* Pantallas pequeñas (móviles) */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  header nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  button {
+    width: 100%;
+    margin: 8px 0;
+  }
+}
+
+/* Pantallas medianas (tablets) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  body {
+    font-size: 16px;
+  }
+
+  section {
+    max-width: 700px;
+  }
+
+  header nav ul {
+    gap: 20px;
+  }
+}
+
+/* Pantallas grandes (escritorio) */
+@media (min-width: 1025px) {
+  body {
+    font-size: 18px;
+  }
+
+  section {
+    max-width: 900px;
+  }
+}

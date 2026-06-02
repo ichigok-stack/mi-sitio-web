@@ -1,260 +1,69 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Desempleo en Almirante</title>
-
-  <!-- Fuente moderna -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Iconos -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <!-- Estilos -->
-  <link rel="stylesheet" href="css/estilos.css">
-
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Multimedia Interactiva</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
 <header>
-  <div class="nav">
-    <div class="brand">
-      <img src="img/logo.png" alt="Logo Universidad de Panamá">
-      <h1>El Desempleo en Almirante y Valle de Riscò</h1>
-    </div>
-    <nav id="menuNav">
-      <ul>
-        <li><a href="#causas" class="active">Causas</a></li>
-        <li><a href="#consecuencias">Consecuencias</a></li>
-        <li><a href="#recomendaciones">Recomendaciones</a></li>
-        <li><a href="#galeria">Galería</a></li>
-        <li><a href="#testimonios">Testimonios</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+    <h1>Aplicación Multimedia R.H</h1>
+    <nav aria-label="Navegación principal">
+        <ul>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#audio">Audio</a></li>
+            <li><a href="#imagenes">Imágenes</a></li>
+        </ul>
     </nav>
-  </div>
 </header>
 
-<div class="container"> 
+<!-- Sección de Video -->
+<main>
+    <section id="video" aria-labelledby="video-title">
+        <h2 id="video-title">Video Interactivo</h2>
+        <video id="video-player" width="100%" controls>
+            <source src="video/video.mp4" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+        <div class="controls" role="group" aria-label="Controles de video">
+            <button onclick="playVideo()">▶️ Iniciar</button>
+            <button onclick="pauseVideo()">⏸️ Pausar</button>
+            <button onclick="forwardVideo()">⏩ +10s</button>
+            <button onclick="backwardVideo()">⏪ -10s</button>
+        </div>
+    </section>
 
-  <!-- CAUSAS -->
-<section id="causas">
-  <h2>Causas del Desempleo en Almirante</h2>
+    <!-- Sección de Audio -->
+    <section id="audio" aria-labelledby="audio-title">
+        <h2 id="audio-title">Audio Interactivo</h2>
+        <audio id="audio-player" controls>
+            <source src="audio/audio.mp3" type="audio/mp3">
+            Tu navegador no soporta audio.
+        </audio>
+        <div class="controls" role="group" aria-label="Controles de audio">
+            <button onclick="playAudio()">▶️ Iniciar</button>
+            <button onclick="pauseAudio()">⏸️ Pausar</button>
+            <button onclick="forwardAudio()">⏩ +10s</button>
+            <button onclick="backwardAudio()">⏪ -10s</button>
+        </div>
+    </section>
 
-  <p>
-    En Almirante, la falta de empleo se debe principalmente a la escasa diversificación económica,
-    el cierre de fincas bananeras y la limitada inversión privada. La economía local depende
-    en gran medida del sector agrícola y portuario, que en los últimos años ha tenido una fuerte contracción.
-  </p>
+    <!-- Sección de Imágenes -->
+    <section id="imagenes" aria-labelledby="imagenes-title">
+        <h2 id="imagenes-title">Galería de Imágenes</h2>
+        <img id="imagen" src="img/img1.jpg" alt="Imagen interactiva de la galería" width="100%">
+        <div class="controls" role="group" aria-label="Controles de imágenes">
+            <button onclick="prevImage()">⬅️ Anterior</button>
+            <button onclick="nextImage()">➡️ Siguiente</button>
+        </div>
+    </section>
+</main>
 
-  <p>
-    Otro factor determinante es la carencia de programas de formación técnica que preparen
-    a los jóvenes para los empleos del futuro. Muchos egresan del colegio sin las competencias
-    necesarias en tecnología, turismo o logística, sectores con alto potencial en la región.
-    La desintegración familiar y la migración de adultos en busca de empleo agravan el problema.
-  </p>
+<footer>
+    <p>&copy; 2026 Mi Sitio Web</p>
+</footer>
 
-  <!-- Galería de imágenes -->
-  <div class="gallery">
-    <img src="img/trabajadores.jpg" alt="Trabajadores en Almirante">
-    <img src="img/desercion.jpg" alt="Deserción escolar">
-    <img src="img/vicio.jpg" alt="Problemas sociales">
-    <img src="img/oportunidad.jpg" alt="Falta de oportunidades">
-  </div>
-
-    <button class="btn" onclick="mostrarInfo()">Mostrar más información</button>
-    <div id="extraInfo">
-      <p> Además, los bajos salarios y la falta de infraestructura vial limitan el acceso a empleos fuera del distrito,
-        mientras que la automatización reduce la demanda de mano de obra tradicional.</p>
-    </div>
-    <canvas id="causasChart"></canvas>
-  </section>
-
-  <!-- CONSECUENCIAS -->
-<section id="consecuencias">
-  <h2>Consecuencias del Desempleo</h2>
-
-  <p>
-    El desempleo genera consecuencias graves en la población de Almirante.
-    La pobreza y la inseguridad alimentaria se han incrementado, afectando principalmente a familias
-    que dependen del trabajo informal o del comercio de subsistencia.
-  </p>
-
-  <p>
-    En el ámbito social, se observa desintegración familiar, migración y pérdida de valores laborales.
-    Algunos jóvenes, sin oportunidades ni orientación, terminan involucrados en conductas de riesgo como
-    el consumo de drogas o la delincuencia. Esto repercute en la seguridad y el bienestar comunitario.
-  </p>
-
-  <p>
-    A nivel educativo, muchos adolescentes abandonan la escuela al no encontrar motivación o
-    posibilidades de empleo en su entorno. Esta desconexión entre educación y mercado laboral
-    crea un círculo vicioso que perpetúa la pobreza.
-  </p>
-
-  <!-- Galería de imágenes -->
-  <div class="gallery">
-    <img src="img/images.jpg" alt="Inseguridad alimentaria">
-    <img src="img/trabajo.jpg" alt="Trabajo informal">
-    <img src="img/descargar.jpg" alt="Deserción escolar">
-  </div>
-</section>
-
-
-  <!-- RECOMENDACIONES -->
-<section id="recomendaciones">
-  <h2>Recomendaciones</h2>
-
-  <p>
-    Para reducir el desempleo en Almirante, se deben promover programas de capacitación laboral y técnica
-    enfocados en áreas como turismo, logística portuaria, agricultura sostenible y tecnología digital.
-    Además, es necesario fomentar el emprendimiento juvenil con acceso a microcréditos y mentorías empresariales.
-  </p>
-
-  <p>
-    Las autoridades locales deben trabajar junto con instituciones educativas y empresas privadas
-    para crear una red de pasantías y prácticas profesionales que permitan la inserción temprana al mercado laboral.
-    De igual manera, mejorar la infraestructura, el transporte y los servicios básicos es fundamental
-    para atraer inversión y turismo sostenible.
-  </p>
-
-  <p>
-    Finalmente, fortalecer los valores familiares y la educación cívica contribuirá a formar
-    ciudadanos más comprometidos con el desarrollo de su comunidad.
-  </p>
-
-  <!-- Galería de imágenes -->
-  <div class="gallery">
-    <img src="img/entrenarr.jpg" alt="Capacitación laboral">
-    <img src="img/sin trabajo.jpg" alt="Situación de desempleo">
-  </div>
-</section>
-
-
-  <!-- GALERÍA -->
-<section id="galeria">
-  <h2>Galería Fotográfica</h2>
-  <p>
-    Escenas que reflejan la realidad laboral y educativa en Almirante, Bocas del Toro.
-  </p>
-
-  <!-- Galería de imágenes -->
-  <div class="gallery">
-    <img src="img/798.jpg" alt="Puerto de Almirante">
-    <img src="img/busca.png" alt="Trabajadores agrícolas">
-    <img src="img/descargadas.jpg" alt="Educación y juventud">
-    <img src="img/IMG-20250722-WA0008.jpg" alt="Jóvenes en capacitación">
-  </div>
-</section>
-
-  <!-- TESTIMONIOS -->
-<section id="testimonios">
-  <h2>Testimonios Reales</h2>
-
-  <div class="testimonial">
-    <p>
-      "Trabajo desde joven en fincas de banano, pero ahora es difícil conseguir empleo estable.
-      Muchos compañeros han tenido que irse a Chiriquí o Panamá en busca de oportunidades."
-    </p>
-    <div class="author">– José González, 26 años (Valle de Riscó)</div>
-  </div>
-
-  <div class="testimonial">
-    <p>
-      "Sueño con estudiar turismo o tecnología, pero aquí no hay institutos técnicos.
-      Si existieran cursos locales, podríamos prepararnos sin tener que irnos."
-    </p>
-    <div class="author">– Daniela Brown, 19 años (Almirante Centro)</div>
-  </div>
-
-  <div class="testimonial">
-    <p>
-      "Los jóvenes necesitan motivación y oportunidades. Si las empresas locales hicieran pasantías,
-      se reduciría mucho el desempleo juvenil."
-    </p>
-    <div class="author">– María Ruiz, 35 años (Comerciante)</div>
-  </div>
-</section>
-
-<!-- ENTREVISTAS -->
-<section id="entrevistas">
-  <h2>Entrevistas Realizadas</h2>
-  <p>A continuación presentamos una serie de entrevistas recopiladas en Almirante y Valle de Riscó,
-  donde habitantes comparten sus experiencias y opiniones sobre el desempleo.</p>
-
-  <div class="video-grid">
-    
-    <!-- VIDEO 1 -->
-    <div class="video-card">
-      <video controls>
-        <source src="videos/entrevista1.mp4" type="video/mp4">
-      </video>
-      <h3>Entrevista 1: Jóvenes desempleados</h3>
-    </div>
-
-    <!-- VIDEO 2 -->
-    <div class="video-card">
-      <video controls>
-        <source src="videos/entrevista2.mp4" type="video/mp4">
-      </video>
-      <h3>Entrevista 2: Opinión comunitaria</h3>
-    </div>
-
-    <!-- VIDEO 3 -->
-    <div class="video-card">
-      <video controls>
-        <source src="videos/entrevista3.mp4" type="video/mp4">
-      </video>
-      <h3>Entrevista 3: Impacto en las familias</h3>
-    </div>
-
-  </div>
-</section>
-
-
-
-  <!-- ESTADISTICAS -->
-<section id="estadisticas">
-  <h2>Estadísticas del Desempleo</h2>
-
-  <p>
-    De acuerdo con datos aproximados obtenidos de entrevistas locales y reportes de prensa regional,
-    el desempleo juvenil en Bocas del Toro ronda el 45%, mientras que el empleo formal no supera el 10%.
-    La mayoría de los trabajadores dependen de labores informales o temporales.
-  </p>
-
-  <!-- Gráfico -->
-  <canvas id="statsChart"></canvas>
-</section>
-
-
-  <!-- CONTACTO -->
-  <section id="contacto">
-    <h2>Formulario de Contacto</h2>
-    <form onsubmit="enviarFormulario(event)">
-      <input type="text" placeholder="Nombre completo" required>
-      <input type="email" placeholder="Correo electrónico" required>
-      <textarea rows="4" placeholder="Mensaje..." required></textarea>
-      <button type="submit" class="btn">Enviar</button>
-    </form>
-    <p id="respuesta"></p>
-  </section>
-
-  <!-- CONTADOR -->
-  <div id="contador">Visitas: 0</div>
-
-  <footer>
-    © 2025 Universidad de Panamá · Proyecto Web 1 – Elaborado por Lastenia Bonilla y Rogger Hibber
-  </footer>
-</div>
-
-<!-- Botón flotante volver arriba -->
-<button id="btnTop" class="btn-top">↑</button>
-
-<!-- Scripts -->
-<script src="js/funciones.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
